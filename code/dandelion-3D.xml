@@ -1,0 +1,96 @@
+<mujoco model="dandelion-3D">
+    <compiler meshdir="asset"/> <!-- set the mesh folder path -->
+    <!-- Define the properties of the air and numerical integration -->
+
+    <asset>
+        <!-- import each mesh, scale converts 50 mm into 0.05 meters-->
+        <mesh name="mesh3d" file="3D MODEL.STL" scale="0.001 0.001 0.001" inertia="exact" />
+        <material name="kapton" rgba="0.85 0.55 0.13 0.9" specular="0.4" shininess="0.7"/>
+    </asset>
+
+    <default>
+        <default class="collision">
+            <geom group="3" mass="0" contype="1"/>
+        </default>
+    </default>
+
+    <!-- pos is in meters-->
+    <worldbody>
+
+        <!-- Initial release position: 1.5 m-->
+        <body name="dandelion-3D" >
+
+
+            <!-- Visual and Contact mesh-->
+            <geom name="mesh3d" type="mesh" mesh="mesh3d" material="kapton" density="1420" fluidshape="ellipsoid" fluidcoef="0.6 0 0 0 0"
+            contype="0" conaffinity="0"/>  <!-- mujoco calculates inertial automatically-->
+
+            <geom name="dandelion_col_stem" class="collision" type="cylinder" size="0.00449 0.0005" pos="0 0 0"/>
+            <geom name="leaves1" class="collision" type="box" size="0.00005 0.0002 0.0134" pos="0.0147 0.0000 0.0086" quat="0.906308 0.000000 0.422618 0.000000"/>
+            <geom name="leaves2" class="collision" type="box" size="0.00005 0.0002 0.0134" pos="0.0146 0.0015 0.0086" quat="0.905145 -0.021405 0.422076 0.045904"/>
+            <geom name="leaves3" class="collision" type="box" size="0.00005 0.0002 0.0134" pos="0.0144 0.0030 0.0086" quat="0.901658 -0.042756 0.420450 0.091690"/>
+            <geom name="leaves4" class="collision" type="box" size="0.00005 0.0002 0.0134" pos="0.0140 0.0044 0.0086" quat="0.895857 -0.063996 0.417745 0.137240"/>
+            <geom name="leaves5" class="collision" type="box" size="0.00005 0.0002 0.0134" pos="0.0135 0.0058 0.0086" quat="0.887756 -0.085072 0.413967 0.182438"/>
+            <geom name="leaves6" class="collision" type="box" size="0.00005 0.0002 0.0134" pos="0.0129 0.0071 0.0086" quat="0.877376 -0.105930 0.409127 0.227168"/>
+            <geom name="leaves7" class="collision" type="box" size="0.00005 0.0002 0.0134" pos="0.0121 0.0084 0.0086" quat="0.864744 -0.126516 0.403237 0.271315"/>
+            <geom name="leaves8" class="collision" type="box" size="0.00005 0.0002 0.0134" pos="0.0112 0.0096 0.0086" quat="0.849892 -0.146778 0.396311 0.314765"/>
+            <geom name="leaves9" class="collision" type="box" size="0.00005 0.0002 0.0134" pos="0.0101 0.0107 0.0086" quat="0.832859 -0.166662 0.388368 0.357408"/>
+            <geom name="leaves10" class="collision" type="box" size="0.00005 0.0002 0.0134" pos="0.0090 0.0116 0.0086" quat="0.813687 -0.186119 0.379429 0.399133"/>
+            <geom name="leaves11" class="collision" type="box" size="0.00005 0.0002 0.0134" pos="0.0078 0.0125 0.0086" quat="0.792427 -0.205097 0.369515 0.439833"/>
+            <geom name="leaves12" class="collision" type="box" size="0.00005 0.0002 0.0134" pos="0.0065 0.0132 0.0086" quat="0.769133 -0.223550 0.358653 0.479404"/>
+            <geom name="leaves13" class="collision" type="box" size="0.00005 0.0002 0.0134" pos="0.0051 0.0138 0.0086" quat="0.743864 -0.241428 0.346870 0.517745"/>
+            <geom name="leaves14" class="collision" type="box" size="0.00005 0.0002 0.0134" pos="0.0037 0.0142 0.0086" quat="0.716686 -0.258687 0.334196 0.554756"/>
+            <geom name="leaves15" class="collision" type="box" size="0.00005 0.0002 0.0134" pos="0.0022 0.0145 0.0086" quat="0.687668 -0.275282 0.320665 0.590344"/>
+            <geom name="leaves16" class="collision" type="box" size="0.00005 0.0002 0.0134" pos="0.0007 0.0147 0.0086" quat="0.656885 -0.291170 0.306311 0.624416"/>
+            <geom name="leaves17" class="collision" type="box" size="0.00005 0.0002 0.0134" pos="-0.0007 0.0147 0.0086" quat="0.624416 -0.306311 0.291170 0.656885"/>
+            <geom name="leaves18" class="collision" type="box" size="0.00005 0.0002 0.0134" pos="-0.0022 0.0145 0.0086" quat="0.590344 -0.320665 0.275282 0.687668"/>
+            <geom name="leaves19" class="collision" type="box" size="0.00005 0.0002 0.0134" pos="-0.0037 0.0142 0.0086" quat="0.554756 -0.334196 0.258687 0.716686"/>
+            <geom name="leaves20" class="collision" type="box" size="0.00005 0.0002 0.0134" pos="-0.0051 0.0138 0.0086" quat="0.517745 -0.346870 0.241428 0.743864"/>
+            <geom name="leaves21" class="collision" type="box" size="0.00005 0.0002 0.0134" pos="-0.0065 0.0132 0.0086" quat="0.479404 -0.358653 0.223550 0.769133"/>
+            <geom name="leaves22" class="collision" type="box" size="0.00005 0.0002 0.0134" pos="-0.0078 0.0125 0.0086" quat="0.439833 -0.369515 0.205097 0.792427"/>
+            <geom name="leaves23" class="collision" type="box" size="0.00005 0.0002 0.0134" pos="-0.0090 0.0116 0.0086" quat="0.399133 -0.379429 0.186119 0.813687"/>
+            <geom name="leaves24" class="collision" type="box" size="0.00005 0.0002 0.0134" pos="-0.0101 0.0107 0.0086" quat="0.357408 -0.388368 0.166662 0.832859"/>
+            <geom name="leaves25" class="collision" type="box" size="0.00005 0.0002 0.0134" pos="-0.0112 0.0096 0.0086" quat="0.314765 -0.396311 0.146778 0.849892"/>
+            <geom name="leaves26" class="collision" type="box" size="0.00005 0.0002 0.0134" pos="-0.0121 0.0084 0.0086" quat="0.271315 -0.403237 0.126516 0.864744"/>
+            <geom name="leaves27" class="collision" type="box" size="0.00005 0.0002 0.0134" pos="-0.0129 0.0071 0.0086" quat="0.227168 -0.409127 0.105930 0.877376"/>
+            <geom name="leaves28" class="collision" type="box" size="0.00005 0.0002 0.0134" pos="-0.0135 0.0058 0.0086" quat="0.182438 -0.413967 0.085072 0.887756"/>
+            <geom name="leaves29" class="collision" type="box" size="0.00005 0.0002 0.0134" pos="-0.0140 0.0044 0.0086" quat="0.137240 -0.417745 0.063996 0.895857"/>
+            <geom name="leaves30" class="collision" type="box" size="0.00005 0.0002 0.0134" pos="-0.0144 0.0030 0.0086" quat="0.091690 -0.420450 0.042756 0.901658"/>
+            <geom name="leaves31" class="collision" type="box" size="0.00005 0.0002 0.0134" pos="-0.0146 0.0015 0.0086" quat="0.045904 -0.422076 0.021405 0.905145"/>
+            <geom name="leaves32" class="collision" type="box" size="0.00005 0.0002 0.0134" pos="-0.0147 0.0000 0.0086" quat="0.000000 -0.422618 0.000000 0.906308"/>
+            <geom name="leaves33" class="collision" type="box" size="0.00005 0.0002 0.0134" pos="-0.0146 -0.0015 0.0086" quat="-0.045904 -0.422076 -0.021405 0.905145"/>
+            <geom name="leaves34" class="collision" type="box" size="0.00005 0.0002 0.0134" pos="-0.0144 -0.0030 0.0086" quat="-0.091690 -0.420450 -0.042756 0.901658"/>
+            <geom name="leaves35" class="collision" type="box" size="0.00005 0.0002 0.0134" pos="-0.0140 -0.0044 0.0086" quat="-0.137240 -0.417745 -0.063996 0.895857"/>
+            <geom name="leaves36" class="collision" type="box" size="0.00005 0.0002 0.0134" pos="-0.0135 -0.0058 0.0086" quat="-0.182438 -0.413967 -0.085072 0.887756"/>
+            <geom name="leaves37" class="collision" type="box" size="0.00005 0.0002 0.0134" pos="-0.0129 -0.0071 0.0086" quat="-0.227168 -0.409127 -0.105930 0.877376"/>
+            <geom name="leaves38" class="collision" type="box" size="0.00005 0.0002 0.0134" pos="-0.0121 -0.0084 0.0086" quat="-0.271315 -0.403237 -0.126516 0.864744"/>
+            <geom name="leaves39" class="collision" type="box" size="0.00005 0.0002 0.0134" pos="-0.0112 -0.0096 0.0086" quat="-0.314765 -0.396311 -0.146778 0.849892"/>
+            <geom name="leaves40" class="collision" type="box" size="0.00005 0.0002 0.0134" pos="-0.0101 -0.0107 0.0086" quat="-0.357408 -0.388368 -0.166662 0.832859"/>
+            <geom name="leaves41" class="collision" type="box" size="0.00005 0.0002 0.0134" pos="-0.0090 -0.0116 0.0086" quat="-0.399133 -0.379429 -0.186119 0.813687"/>
+            <geom name="leaves42" class="collision" type="box" size="0.00005 0.0002 0.0134" pos="-0.0078 -0.0125 0.0086" quat="-0.439833 -0.369515 -0.205097 0.792427"/>
+            <geom name="leaves43" class="collision" type="box" size="0.00005 0.0002 0.0134" pos="-0.0065 -0.0132 0.0086" quat="-0.479404 -0.358653 -0.223550 0.769133"/>
+            <geom name="leaves44" class="collision" type="box" size="0.00005 0.0002 0.0134" pos="-0.0051 -0.0138 0.0086" quat="-0.517745 -0.346870 -0.241428 0.743864"/>
+            <geom name="leaves45" class="collision" type="box" size="0.00005 0.0002 0.0134" pos="-0.0037 -0.0142 0.0086" quat="-0.554756 -0.334196 -0.258687 0.716686"/>
+            <geom name="leaves46" class="collision" type="box" size="0.00005 0.0002 0.0134" pos="-0.0022 -0.0145 0.0086" quat="-0.590344 -0.320665 -0.275282 0.687668"/>
+            <geom name="leaves47" class="collision" type="box" size="0.00005 0.0002 0.0134" pos="-0.0007 -0.0147 0.0086" quat="-0.624416 -0.306311 -0.291170 0.656885"/>
+            <geom name="leaves48" class="collision" type="box" size="0.00005 0.0002 0.0134" pos="0.0007 -0.0147 0.0086" quat="0.656885 0.291170 0.306311 -0.624416"/>
+            <geom name="leaves49" class="collision" type="box" size="0.00005 0.0002 0.0134" pos="0.0022 -0.0145 0.0086" quat="0.687668 0.275282 0.320665 -0.590344"/>
+            <geom name="leaves50" class="collision" type="box" size="0.00005 0.0002 0.0134" pos="0.0037 -0.0142 0.0086" quat="0.716686 0.258687 0.334196 -0.554756"/>
+            <geom name="leaves51" class="collision" type="box" size="0.00005 0.0002 0.0134" pos="0.0051 -0.0138 0.0086" quat="0.743864 0.241428 0.346870 -0.517745"/>
+            <geom name="leaves52" class="collision" type="box" size="0.00005 0.0002 0.0134" pos="0.0065 -0.0132 0.0086" quat="0.769133 0.223550 0.358653 -0.479404"/>
+            <geom name="leaves53" class="collision" type="box" size="0.00005 0.0002 0.0134" pos="0.0078 -0.0125 0.0086" quat="0.792427 0.205097 0.369515 -0.439833"/>
+            <geom name="leaves54" class="collision" type="box" size="0.00005 0.0002 0.0134" pos="0.0090 -0.0116 0.0086" quat="0.813687 0.186119 0.379429 -0.399133"/>
+            <geom name="leaves55" class="collision" type="box" size="0.00005 0.0002 0.0134" pos="0.0101 -0.0107 0.0086" quat="0.832859 0.166662 0.388368 -0.357408"/>
+            <geom name="leaves56" class="collision" type="box" size="0.00005 0.0002 0.0134" pos="0.0112 -0.0096 0.0086" quat="0.849892 0.146778 0.396311 -0.314765"/>
+            <geom name="leaves57" class="collision" type="box" size="0.00005 0.0002 0.0134" pos="0.0121 -0.0084 0.0086" quat="0.864744 0.126516 0.403237 -0.271315"/>
+            <geom name="leaves58" class="collision" type="box" size="0.00005 0.0002 0.0134" pos="0.0129 -0.0071 0.0086" quat="0.877376 0.105930 0.409127 -0.227168"/>
+            <geom name="leaves59" class="collision" type="box" size="0.00005 0.0002 0.0134" pos="0.0135 -0.0058 0.0086" quat="0.887756 0.085072 0.413967 -0.182438"/>
+            <geom name="leaves60" class="collision" type="box" size="0.00005 0.0002 0.0134" pos="0.0140 -0.0044 0.0086" quat="0.895857 0.063996 0.417745 -0.137240"/>
+            <geom name="leaves61" class="collision" type="box" size="0.00005 0.0002 0.0134" pos="0.0144 -0.0030 0.0086" quat="0.901658 0.042756 0.420450 -0.091690"/>
+            <geom name="leaves62" class="collision" type="box" size="0.00005 0.0002 0.0134" pos="0.0146 -0.0015 0.0086" quat="0.905145 0.021405 0.422076 -0.045904"/>
+
+        </body>
+
+    </worldbody>
+
+</mujoco>

@@ -1,0 +1,16 @@
+% Suggested captions for study 'study2_planar_with_nifoGOOD' (9 runs, generated 2026-11-29T08:12:33-07:00).
+% --- learning_curves.pdf
+\caption{Validation learning curves (spawn ring 7--8\,m, with NIFOs). Lines: mean across 3 training seeds; bands: $\pm 1$ std. Each point is a periodic evaluation on held-out validation episodes on the full spawn ring. Dashed lines mark the 60\% success and 1\,m miss thresholds; stars mark the first evaluation at which the across-seed mean reaches them.}
+\label{fig:study2_planar_with_nifoGOOD_learning_curves}
+
+% --- learning_curves_steps.pdf
+\caption{Validation learning curves against environment steps (spawn ring 7--8\,m, with NIFOs). Thick lines: mean across 3 training seeds; bands: $\pm 1$ std; thin faint lines: individual seeds, each ending at its own last evaluation. Seeds need different numbers of steps for the same number of episodes, so every seed is interpolated onto a common step grid that extends to the longest seed; past a seed's last evaluation its final score is carried forward (last observation carried forward), keeping every seed in the mean. Carry-forward applies for Sparse MC + curriculum beyond 2.56M steps (longest seed: 3.87M); for Shaped GAE + curriculum beyond 0.88M steps (longest seed: 1.42M); for Shaped MC + curriculum beyond 3.29M steps (longest seed: 4.19M).}
+\label{fig:study2_planar_with_nifoGOOD_learning_curves_steps}
+
+% --- test_comparison.pdf
+\caption{Test performance on 100 unseen episodes per training seed (env seeds 2000000--2000099; best checkpoint). Markers and error bars: mean $\pm$ std across training seeds; faint dots: individual seeds. Return excludes the progress-shaping term, so sparse and shaped runs are on the same scale.}
+\label{fig:study2_planar_with_nifoGOOD_test_comparison}
+
+% --- landing_trajectories.pdf
+\caption{Top: drone paths in the first test episodes of each seed; dashed circles bound the spawn ring. Bottom: landing centroid of the 10 sensors in every test episode (filled: success; hollow: miss; crosses: NIFO collisions); the circle is the 1\,m success radius and $+$ the bullseye.}
+\label{fig:study2_planar_with_nifoGOOD_landing_trajectories}

@@ -1,0 +1,275 @@
+{
+  "exp_name": "ablation_shaped_mc",
+  "seed": 0,
+  "hyperparameters": {
+    "c_progress": 2.0,
+    "episodes": 10000,
+    "gamma": 1.0,
+    "gae_lambda": 1.0,
+    "lr": 0.0005,
+    "critic_lr": 0.001,
+    "ent_coef": 0.001,
+    "ent_anneal_frac": 0.5,
+    "trigger_kl_coef": 0.05,
+    "trigger_kl_anneal_frac": 0.4,
+    "critic_epochs": 4,
+    "critic_minibatch": 512,
+    "max_grad_norm": 0.5,
+    "episodes_per_update": 8,
+    "hidden": 128,
+    "init_log_std": -0.5,
+    "metric": "bullseye",
+    "curriculum": true,
+    "success_radius": 1.0,
+    "promote_rate": 0.6,
+    "curriculum_window": 100,
+    "spawn_ring": [
+      7.0,
+      8.0
+    ],
+    "eval_every": 500,
+    "eval_episodes": 50,
+    "nifos": [
+      "none"
+    ],
+    "nifo_from_stage": 3,
+    "collision_penalty": 25.0,
+    "c_prox": 0.1,
+    "safety_margin": 1.0,
+    "nifo_obs_frame": "relative",
+    "nifo_physical_contact": false,
+    "init_from": null
+  },
+  "run_options": {
+    "baseline_episodes": 0,
+    "log_every": 1000,
+    "device": "cpu",
+    "render": false,
+    "write_png": false,
+    "save_checkpoint": true,
+    "xml_path": "/home/omarg/ClaudeTest/finalProject/rl_dandelion_env.xml",
+    "reuse_xml": true
+  },
+  "runtime": {
+    "status": "complete",
+    "timestamp_start": "2026-11-28T01:03:26-07:00",
+    "timestamp": "2026-11-28T02:31:51-07:00",
+    "elapsed_sec": 5304.61411690712,
+    "nifo_on_episode": null,
+    "episodes_completed": 10000,
+    "total_steps": 3110578,
+    "n_updates": 1250,
+    "final_stage": 13,
+    "final_miss_200": 0.12078455905318847,
+    "n_evals": 20,
+    "best_checkpoint_path": "best_models/ablation_shaped_mc_seed0_checkpoint_7000ep.pt",
+    "best_episode": 7000,
+    "best_eval_return_unshaped": -0.8148674621398103,
+    "full_spawn_ring": [
+      7.0,
+      8.0
+    ],
+    "curriculum_stages": [
+      [
+        0.5,
+        1.5
+      ],
+      [
+        1.0,
+        2.0
+      ],
+      [
+        1.5,
+        2.5
+      ],
+      [
+        2.0,
+        3.0
+      ],
+      [
+        2.5,
+        3.5
+      ],
+      [
+        3.0,
+        4.0
+      ],
+      [
+        3.5,
+        4.5
+      ],
+      [
+        4.0,
+        5.0
+      ],
+      [
+        4.5,
+        5.5
+      ],
+      [
+        5.0,
+        6.0
+      ],
+      [
+        5.5,
+        6.5
+      ],
+      [
+        6.0,
+        7.0
+      ],
+      [
+        6.5,
+        7.5
+      ],
+      [
+        7.0,
+        8.0
+      ]
+    ],
+    "eval_seed_base": 1000000,
+    "obs_dim": 13,
+    "act_dim": 3,
+    "obs_ego_dim": 7,
+    "nifo_feat": 6,
+    "thrust_dim": 2,
+    "env": {
+      "max_episode_steps": 550,
+      "dt": 0.025,
+      "w_coeff": 10.0,
+      "c_v": 0.1,
+      "v_max": 3.0,
+      "c_time": 0.0,
+      "max_accel": 5.0,
+      "forced_release_penalty": 5.0,
+      "c_progress": 2.0,
+      "spawn_z": 10.0,
+      "spawn_z_noise": 0.0,
+      "altitude_corridor": [
+        9.5,
+        10.5
+      ],
+      "altitude_hold": {
+        "kp": 25.0,
+        "kd": 10.0,
+        "z_ref": 10.0
+      },
+      "nifo_box_z": [
+        9.5,
+        10.5
+      ],
+      "xy_bound": 25.0
+    },
+    "default_stages": [
+      [
+        0.5,
+        1.5
+      ],
+      [
+        1.0,
+        2.0
+      ],
+      [
+        1.5,
+        2.5
+      ],
+      [
+        2.0,
+        3.0
+      ],
+      [
+        2.5,
+        3.5
+      ],
+      [
+        3.0,
+        4.0
+      ],
+      [
+        3.5,
+        4.5
+      ],
+      [
+        4.0,
+        5.0
+      ],
+      [
+        4.5,
+        5.5
+      ],
+      [
+        5.0,
+        6.0
+      ],
+      [
+        5.5,
+        6.5
+      ],
+      [
+        6.0,
+        7.0
+      ],
+      [
+        6.5,
+        7.5
+      ],
+      [
+        7.0,
+        8.0
+      ]
+    ],
+    "scene_xml": "/home/omarg/ClaudeTest/finalProject/rl_dandelion_env.xml",
+    "files": {
+      "csv": "ablation_shaped_mc_seed0_metrics.csv",
+      "ckpt": "ablation_shaped_mc_seed0_checkpoint.pt",
+      "config": "ablation_shaped_mc_seed0_config.json",
+      "html": "ablation_shaped_mc_seed0_diag.html",
+      "png": "ablation_shaped_mc_seed0_diag.png",
+      "eval": "ablation_shaped_mc_seed0_eval.csv"
+    },
+    "metrics_columns": [
+      "exp_name",
+      "seed",
+      "episode",
+      "steps",
+      "total_steps",
+      "n_updates",
+      "elapsed_sec",
+      "return",
+      "return_prog",
+      "return_unshaped",
+      "terminal_reward",
+      "prox_cost_sum",
+      "speed_pen_sum",
+      "mean_dist",
+      "spread",
+      "land_x",
+      "land_y",
+      "release_x",
+      "release_y",
+      "release_err",
+      "success",
+      "forced",
+      "out_of_bounds",
+      "timeout",
+      "collision",
+      "drop_step",
+      "stage",
+      "spawn_radius",
+      "spawn_lo",
+      "spawn_hi",
+      "nifo_live",
+      "min_clearance",
+      "actor_loss",
+      "critic_loss",
+      "entropy",
+      "release_p",
+      "explained_var"
+    ],
+    "versions": {
+      "mujoco": "3.12.0",
+      "torch": "2.14.0+cu130",
+      "numpy": "2.2.6"
+    }
+  }
+}

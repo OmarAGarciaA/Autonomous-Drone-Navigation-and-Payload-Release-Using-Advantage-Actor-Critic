@@ -1,0 +1,16 @@
+% Suggested captions for study 'study1_planar_no_nifoGOOD' (15 runs, generated 2026-11-29T08:13:32-07:00).
+% --- learning_curves.pdf
+\caption{Validation learning curves (spawn ring 7--8\,m, no NIFOs). Lines: mean across 3 training seeds; bands: $\pm 1$ std. Each point is a periodic evaluation on held-out validation episodes on the full spawn ring. Dashed lines mark the 60\% success and 1\,m miss thresholds; stars mark the first evaluation at which the across-seed mean reaches them.}
+\label{fig:study1_planar_no_nifoGOOD_learning_curves}
+
+% --- learning_curves_steps.pdf
+\caption{Validation learning curves against environment steps (spawn ring 7--8\,m, no NIFOs). Thick lines: mean across 3 training seeds; bands: $\pm 1$ std; thin faint lines: individual seeds, each ending at its own last evaluation. Seeds need different numbers of steps for the same number of episodes, so every seed is interpolated onto a common step grid that extends to the longest seed; past a seed's last evaluation its final score is carried forward (last observation carried forward), keeping every seed in the mean. Carry-forward applies for Sparse MC + curriculum beyond 3.50M steps (longest seed: 3.85M); for Shaped GAE + curriculum beyond 2.24M steps (longest seed: 2.31M); for Sparse MC, no curriculum beyond 3.48M steps (longest seed: 3.79M); for Shaped GAE, no curriculum beyond 2.40M steps (longest seed: 2.44M); for Shaped MC + curriculum beyond 3.11M steps (longest seed: 3.62M).}
+\label{fig:study1_planar_no_nifoGOOD_learning_curves_steps}
+
+% --- test_comparison.pdf
+\caption{Test performance on 100 unseen episodes per training seed (env seeds 2000000--2000099; best checkpoint). Markers and error bars: mean $\pm$ std across training seeds; faint dots: individual seeds. Return excludes the progress-shaping term, so sparse and shaped runs are on the same scale.}
+\label{fig:study1_planar_no_nifoGOOD_test_comparison}
+
+% --- landing_trajectories.pdf
+\caption{Top: drone paths in the first test episodes of each seed; dashed circles bound the spawn ring. Bottom: landing centroid of the 10 sensors in every test episode (filled: success; hollow: miss); the circle is the 1\,m success radius and $+$ the bullseye.}
+\label{fig:study1_planar_no_nifoGOOD_landing_trajectories}

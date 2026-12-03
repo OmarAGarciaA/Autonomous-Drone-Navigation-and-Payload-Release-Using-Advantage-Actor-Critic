@@ -1,0 +1,12 @@
+<mujoco model="nifo">
+  <worldbody>
+    <!-- The root body of the NIFO asset -->
+    <body name="nifo_core">
+      <!-- A 50cm diameter sphere for highly efficient collision detection -->
+      <geom type="sphere" size="0.25" rgba="0.8 0.2 0.8 1" />
+      
+      <!-- Placeholder for future visual meshes (ignored by physics) -->
+      <!-- <geom type="mesh" mesh="bird_mesh" contype="0" conaffinity="0"/> -->
+    </body>
+  </worldbody>
+</mujoco>

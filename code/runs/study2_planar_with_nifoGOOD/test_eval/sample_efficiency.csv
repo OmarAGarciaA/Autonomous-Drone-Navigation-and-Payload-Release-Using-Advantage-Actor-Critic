@@ -1,0 +1,10 @@
+exp_name,seed,episodes_to_success60,steps_to_success60,episodes_to_miss1m,steps_to_miss1m,last_eval_episode
+sparse_baseline,0,8000.0,1026754.0,nan,nan,15000.0
+sparse_baseline,1,12000.0,2542590.0,12000.0,2542590.0,15000.0
+sparse_baseline,2,11500.0,2277955.0,14500.0,3481278.0,15000.0
+shaped_gae,0,nan,nan,nan,nan,15000.0
+shaped_gae,1,14500.0,1077616.0,nan,nan,15000.0
+shaped_gae,2,14000.0,1128309.0,13500.0,1005775.0,15000.0
+ablation_shaped_mc,0,nan,nan,nan,nan,15000.0
+ablation_shaped_mc,1,10000.0,1743332.0,nan,nan,15000.0
+ablation_shaped_mc,2,9500.0,1706095.0,11000.0,2301028.0,15000.0
