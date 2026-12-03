@@ -31,7 +31,7 @@ We model delivery as a finite-horizon episodic Markov decision process $`(\mathc
 With one NIFO slot, the state $`s_t \in \mathbb{R}^{13}`$ stacks a 7-dimensional ego block and a 6-dimensional NIFO slot:
 
 ```math
-s_t = \begin{bmatrix} s_{\mathrm{ego},t} \\ s_{\mathrm{nifo},t} \end{bmatrix}, \qquad s_{\mathrm{ego},t} = \big[\, \mathbf{p}_{d,t}^{\top},\ \mathbf{v}_{d,t}^{\top},\ d_{\mathrm{car},t},\ \tau_t,\ \rho_t \,\big]^{\top}, \tag{1}
+s_t = \begin{bmatrix} s_{\mathrm{ego},t} \\ s_{\mathrm{nifo},t} \end{bmatrix}, \qquad s_{\mathrm{ego},t} = \big[\, \mathbf{p}_{d,t}^{\top},\ \mathbf{v}_{d,t}^{\top},\ d_{\mathrm{car},t},\ \tau_t,\ \rho_t \,\big]^{\top}, \qquad\qquad (1)
 ```
 
 The action $`a_t = [\mathbf{a}_{\mathrm{thr},t}^{\top}, a_{\mathrm{rel},t}]^{\top}`$ combines a normalised horizontal acceleration $`\mathbf{a}_{\mathrm{thr},t} \in [-1, 1]^2`$ and a release gate $`a_{\mathrm{rel},t} \in \{-1, +1\}`$; the payload is released if $`a_{\mathrm{rel},t} > 0`$ and $`d_{\mathrm{car},t} = 1`$.
@@ -39,13 +39,13 @@ The action $`a_t = [\mathbf{a}_{\mathrm{thr},t}^{\top}, a_{\mathrm{rel},t}]^{\to
 With $`\kappa_t = \mathrm{clip}(1 - c_t^{\min}/m_{\mathrm{safe}}, 0, 1)`$, every step pays
 
 ```math
-r_{\mathrm{step},t} = -\,c_v\big[\lVert \mathbf{v}^{\mathrm{3D}}_{t+1} \rVert_2 - v_{\max}\big]_+ - c_{\mathrm{prox}}\,\kappa_t^2 + c_{\mathrm{prog}}(\rho_t - \rho_{t+1}), \tag{4}
+r_{\mathrm{step},t} = -\,c_v\big[\lVert \mathbf{v}^{\mathrm{3D}}_{t+1} \rVert_2 - v_{\max}\big]_+ - c_{\mathrm{prox}}\,\kappa_t^2 + c_{\mathrm{prog}}(\rho_t - \rho_{t+1}), \qquad\qquad (4)
 ```
 
 where $`[x]_+ = \max(0, x)`$. The last term is the progress shaping, $`c_{\mathrm{prog}} \in \{0, 2\}`$; over an episode of $`T`$ steps it telescopes,
 
 ```math
-R_{\mathrm{prog}} = \sum_{t=0}^{T-1} c_{\mathrm{prog}}(\rho_t - \rho_{t+1}) = c_{\mathrm{prog}}(\rho_0 - \rho_T), \tag{5}
+R_{\mathrm{prog}} = \sum_{t=0}^{T-1} c_{\mathrm{prog}}(\rho_t - \rho_{t+1}) = c_{\mathrm{prog}}(\rho_0 - \rho_T), \qquad\qquad (5)
 ```
 
 which equals $`\Phi(s_T) - \Phi(s_0)`$ for $`\Phi(s) = -c_{\mathrm{prog}}\,\rho`$: potential-based shaping (Ng et al., 1999) with $`\gamma = 1`$.
@@ -53,13 +53,13 @@ which equals $`\Phi(s_T) - \Phi(s_0)`$ for $`\Phi(s) = -c_{\mathrm{prog}}\,\rho`
 On termination, the sensors land at $`\mathbf{P} = \{\mathbf{p}_i\}_{i=1}^{m}`$, and the bullseye metric $`M(\mathbf{P}) = \frac{1}{m}\sum_i \lVert \mathbf{p}_i - \mathbf{p}^* \rVert_2`$ is the mean miss distance. The terminal reward is
 
 ```math
-r_{\mathrm{term}} = -w\,M(\mathbf{P}) - P_{\mathrm{coll}}\,\mathbb{I}_{\mathrm{coll}} - P_{\mathrm{forced}}\,\mathbb{I}_{\mathrm{forced}\wedge\neg\mathrm{coll}}, \tag{6}
+r_{\mathrm{term}} = -w\,M(\mathbf{P}) - P_{\mathrm{coll}}\,\mathbb{I}_{\mathrm{coll}} - P_{\mathrm{forced}}\,\mathbb{I}_{\mathrm{forced}\wedge\neg\mathrm{coll}}, \qquad\qquad (6)
 ```
 
 with $`w = 10`$, $`P_{\mathrm{coll}} = 25`$ and $`P_{\mathrm{forced}} = 5`$, and $`r_t = r_{\mathrm{step},t} + \mathbb{I}_{\mathrm{term},t}\, r_{\mathrm{term}}`$. Because a shaped agent ($`c_{\mathrm{prog}} = 2`$) collects up to $`R_{\mathrm{prog}} \approx 2\rho_0 \approx +15`$ purely by flying from the 7–8 m ring to the bullseye, raw $`R_{\mathrm{total}}`$ is not comparable between shaped and sparse configurations. We therefore evaluate all agents on the *unshaped task return*,
 
 ```math
-R_{\mathrm{unsh}} = R_{\mathrm{total}} - R_{\mathrm{prog}}, \tag{7}
+R_{\mathrm{unsh}} = R_{\mathrm{total}} - R_{\mathrm{prog}}, \qquad\qquad (7)
 ```
 
 which scores every policy exclusively on delivery accuracy, flight-envelope violations, and obstacle safety.
@@ -71,7 +71,7 @@ which scores every policy exclusively on delivery accuracy, flight-envelope viol
 The drone spawns at a uniformly random angle and a radius drawn uniformly from ring $`k`$ of the ladder $`[0.5+0.5k,\ 1.5+0.5k]`$ m, $`k = 0, \ldots, 13`$, which ends at the full 7–8 m task ring. An episode is a success if
 
 ```math
-\mathrm{succ} = \mathbb{I}\big[M(\mathbf{P}) \le 1\,\mathrm{m}\big] \cdot (1 - \mathbb{I}_{\mathrm{forced}}) \cdot (1 - \mathbb{I}_{\mathrm{coll}}). \tag{8}
+\mathrm{succ} = \mathbb{I}\big[M(\mathbf{P}) \le 1\,\mathrm{m}\big] \cdot (1 - \mathbb{I}_{\mathrm{forced}}) \cdot (1 - \mathbb{I}_{\mathrm{coll}}). \qquad\qquad (8)
 ```
 
 The curriculum advances to stage $`k + 1`$, and clears its window, once the last 100 episodes reach a success rate of at least 0.6. NIFOs switch on at stage $`k = 3`$ (2.0–3.0 m); because a crash is never a success, promotion then also requires avoidance.
@@ -79,7 +79,7 @@ The curriculum advances to stage $`k + 1`$, and clears its window, once the last
 We use vanilla A2C (Mnih et al., 2016): one actor gradient step per batch of fresh on-policy episodes, with no importance ratios, clipping or replay. For an episode of length $`T`$ with critic predictions $`\hat{V}(s_t)`$ and $`\hat{V}(s_T) = 0`$, let $`\delta_t = r_t + \gamma\hat{V}(s_{t+1}) - \hat{V}(s_t)`$. Advantages and critic targets are computed backward,
 
 ```math
-\hat{A}_t = \sum_{l \ge 0} (\gamma\lambda)^l \delta_{t+l} = \delta_t + \gamma\lambda\hat{A}_{t+1}, \qquad y_t = \hat{A}_t + \hat{V}(s_t), \tag{11}
+\hat{A}_t = \sum_{l \ge 0} (\gamma\lambda)^l \delta_{t+l} = \delta_t + \gamma\lambda\hat{A}_{t+1}, \qquad y_t = \hat{A}_t + \hat{V}(s_t), \qquad\qquad (11)
 ```
 
 with $`\delta_t = 0`$ for $`t \ge T`$.
@@ -87,7 +87,7 @@ with $`\delta_t = 0`$ for $`t \ge T`$.
 Every $`E = 8`$ episodes, the $`N`$ collected transitions form one batch. The actor takes a single Adam step (Kingma & Ba, 2015) on
 
 ```math
-\mathcal{L}_{\mathrm{actor}} = -\frac{1}{N}\sum_{i=1}^{N} \log\pi_\theta(a_i|s_i)\,\tilde{A}_i - c_{\mathrm{ent}}(k)\,\bar{H}_{\mathrm{thr}} + c_{\mathrm{KL}}(k)\,\bar{D}_{\mathrm{KL}}, \tag{12}
+\mathcal{L}_{\mathrm{actor}} = -\frac{1}{N}\sum_{i=1}^{N} \log\pi_\theta(a_i|s_i)\,\tilde{A}_i - c_{\mathrm{ent}}(k)\,\bar{H}_{\mathrm{thr}} + c_{\mathrm{KL}}(k)\,\bar{D}_{\mathrm{KL}}, \qquad\qquad (12)
 ```
 
 ```math
@@ -128,10 +128,16 @@ All 15 runs solve the task (Table 2): 100.0 ± 0.0% test success, no forced rele
 | Shaped GAE, no curr. | −2.2 ± 0.0 | 0.20 | 1500 ± 0 |
 | Shaped MC + curr. | −2.1 ± 0.1 | 0.20 | **833 ± 289** |
 
-| | |
-|:-:|:-:|
-| ![Figure 2](docs/figures/fig2_study1_curves_steps.png) | ![Figure 3](docs/figures/fig3_study1_curves_episodes.png) |
-| *Figure 2. Study 1 validation curves vs. environment steps (no NIFOs; 3-seed mean ±1 std, faint lines: individual seeds). Because seeds finish 10k episodes at different step counts, shorter seeds are carried forward at their final score (LOCF) up to the longest seed per configuration (2.31–3.85M steps). Dashed lines: 60% success and 1 m miss; stars: first mean-curve crossing.* | *Figure 3. Study 1 validation curves vs. training episodes (no NIFOs; 3-seed mean ±1 std on 50 held-out full-ring episodes). Dashed lines and stars as in Figure 2.* |
+<table>
+<tr>
+<td width="50%" align="center" valign="top"><img src="docs/figures/fig2_study1_curves_steps.png" width="420" alt="fig2_study1_curves_steps.png"></td>
+<td width="50%" align="center" valign="top"><img src="docs/figures/fig3_study1_curves_episodes.png" width="420" alt="fig3_study1_curves_episodes.png"></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><em>Figure 2. Study 1 validation curves vs. environment steps (no NIFOs; 3-seed mean ±1 std, faint lines: individual seeds). Because seeds finish 10k episodes at different step counts, shorter seeds are carried forward at their final score (LOCF) up to the longest seed per configuration (2.31–3.85M steps). Dashed lines: 60% success and 1 m miss; stars: first mean-curve crossing.</em></td>
+<td width="50%" valign="top"><em>Figure 3. Study 1 validation curves vs. training episodes (no NIFOs; 3-seed mean ±1 std on 50 held-out full-ring episodes). Dashed lines and stars as in Figure 2.</em></td>
+</tr>
+</table>
 
 ### Study 2 — moving interceptor
 
@@ -153,10 +159,16 @@ All 15 runs solve the task (Table 2): 100.0 ± 0.0% test success, no forced rele
 
 **Shaped MC + curriculum** is worst overall: return −25.9 ± 9.6, miss 2.05 ± 1.11 m, success 43.7 ± 18.9%, the most collisions (15.3 ± 5.1%) and the most timeouts (11.3 ± 9.3%), in which the drone hovers without releasing; it is also the least step-efficient (3.29–4.19 M steps).
 
-| | |
-|:-:|:-:|
-| ![Figure 5](docs/figures/fig5_study2_curves_steps.png) | ![Figure 6](docs/figures/fig6_study2_curves_episodes.png) |
-| *Figure 5. Study 2 validation curves vs. environment steps (with NIFO; conventions and LOCF as in Figure 2). Faint per-seed traces show Shaped GAE's bimodal split (0.88–1.42M steps) against Sparse MC (2.56–3.87M) and Shaped MC (3.29–4.19M).* | *Figure 6. Study 2 validation curves vs. training episodes (with NIFO; 3-seed mean ±1 std; conventions as in Figure 3).* |
+<table>
+<tr>
+<td width="50%" align="center" valign="top"><img src="docs/figures/fig5_study2_curves_steps.png" width="420" alt="fig5_study2_curves_steps.png"></td>
+<td width="50%" align="center" valign="top"><img src="docs/figures/fig6_study2_curves_episodes.png" width="420" alt="fig6_study2_curves_episodes.png"></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><em>Figure 5. Study 2 validation curves vs. environment steps (with NIFO; conventions and LOCF as in Figure 2). Faint per-seed traces show Shaped GAE's bimodal split (0.88–1.42M steps) against Sparse MC (2.56–3.87M) and Shaped MC (3.29–4.19M).</em></td>
+<td width="50%" valign="top"><em>Figure 6. Study 2 validation curves vs. training episodes (with NIFO; 3-seed mean ±1 std; conventions as in Figure 3).</em></td>
+</tr>
+</table>
 
 ## Takeaways
 
