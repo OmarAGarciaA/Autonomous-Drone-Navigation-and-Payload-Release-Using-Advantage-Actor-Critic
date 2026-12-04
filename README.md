@@ -4,7 +4,7 @@
 Dept. of Electrical & Computer Engineering, University of New Mexico
 ME 561 Final Project
 
-📄 [Paper (PDF)](docs/ME561_Final_Project.pdf) · 🖥️ [Slides (PDF)](docs/slides.pdf)
+📄 [Paper (PDF)](docs/ME561_Final_Project2.pdf) · 🖥️ [Slides (PDF)](docs/slides.pdf)
 
 ![Title slide](docs/figures/slide01_title.png)
 
@@ -217,4 +217,4 @@ Ng, A. Y., Harada, D., and Russell, S. J. Policy invariance under reward transfo
 
 Todorov, E., Erez, T., and Tassa, Y. MuJoCo: A physics engine for model-based control. In *IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)*, pp. 5026–5033, 2012.
 
-The complete reference list is in the [paper](docs/ME561_Final_Project.pdf).
+The complete reference list is in the [paper](docs/ME561_Final_Project2.pdf).
